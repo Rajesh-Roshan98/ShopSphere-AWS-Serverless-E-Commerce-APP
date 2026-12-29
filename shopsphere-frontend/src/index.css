@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}

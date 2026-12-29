@@ -1,0 +1,42 @@
+# Environment variables & secrets (keep .env.example files)
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+*.key
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build & Lambda bundle outputs
+dist/
+build/
+*.zip
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Terraform (excluded from this repo push)
+shopsphere-backend/terraform/
+shopsphere-backend/terraform-lambdas/
+**/terraform/
+**/terraform-lambdas/
+*.tf
+*.tfvars
+
+# Logs & OS / IDE files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
+.idea/
+coverage/

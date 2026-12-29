@@ -1,0 +1,42 @@
+[
+  {
+    "productId": "prod-101",
+    "title": "Noise-Cancelling Wireless Headphones",
+    "brand": "SoundPeak",
+    "category": "Electronics",
+    "description": "Over-ear Bluetooth headphones with 40-hour battery life and active noise cancellation.",
+    "price": 4999,
+    "stock": 45,
+    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Wireless+Headphones"
+  },
+  {
+    "productId": "prod-102",
+    "title": "Mechanical Gaming Keyboard (RGB)",
+    "brand": "KeyCraft",
+    "category": "Electronics",
+    "description": "Hot-swappable tactile switches with compact 75% aluminum layout and USB-C.",
+    "price": 3299,
+    "stock": 30,
+    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Mechanical+Keyboard"
+  },
+  {
+    "productId": "prod-103",
+    "title": "Cotton Slim-Fit Crewneck T-Shirt",
+    "brand": "UrbanThread",
+    "category": "Fashion",
+    "description": "Breathable 100% combed cotton everyday tee in classic matte black.",
+    "price": 799,
+    "stock": 120,
+    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Cotton+T-Shirt"
+  },
+  {
+    "productId": "prod-104",
+    "title": "Padded 15.6-Inch Laptop Sleeve",
+    "brand": "CarryCore",
+    "category": "Accessories",
+    "description": "Water-resistant outer shell with shock-absorbing corner protection.",
+    "price": 1299,
+    "stock": 25,
+    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Laptop+Sleeve"
+  }
+]
