@@ -2,8 +2,15 @@ import {
   CognitoIdentityProviderClient,
   SignUpCommand,
   ConfirmSignUpCommand,
+  ResendConfirmationCodeCommand,
+  ForgotPasswordCommand,
+  ConfirmForgotPasswordCommand,
+  ChangePasswordCommand,
+  DeleteUserCommand,
   InitiateAuthCommand,
+  GlobalSignOutCommand,
 } from "@aws-sdk/client-cognito-identity-provider";
+import apiClient from "./apiClient";
 
 const REGION = import.meta.env.VITE_AWS_REGION || "us-east-1";
 const CLIENT_ID = import.meta.env.VITE_COGNITO_CLIENT_ID || "";
@@ -47,6 +54,73 @@ export const confirmUserSignUp = async ({ email, code }) => {
   );
 };
 
+export const resendConfirmationCode = async ({ email }) => {
+  assertCognitoConfigured();
+
+  return cognitoClient.send(
+    new ResendConfirmationCodeCommand({
+      ClientId: CLIENT_ID,
+      Username: email,
+    })
+  );
+};
+
+export const forgotPassword = async ({ email }) => {
+  assertCognitoConfigured();
+
+  return cognitoClient.send(
+    new ForgotPasswordCommand({
+      ClientId: CLIENT_ID,
+      Username: email,
+    })
+  );
+};
+
+export const confirmForgotPassword = async ({ email, code, newPassword }) => {
+  assertCognitoConfigured();
+
+  return cognitoClient.send(
+    new ConfirmForgotPasswordCommand({
+      ClientId: CLIENT_ID,
+      Username: email,
+      ConfirmationCode: code,
+      Password: newPassword,
+    })
+  );
+};
+
+export const changePassword = async ({ currentPassword, newPassword }) => {
+  assertCognitoConfigured();
+
+  const accessToken = sessionStorage.getItem("shopsphere_access_token");
+  if (!accessToken) {
+    throw new Error("Please sign in again to change your password.");
+  }
+
+  return cognitoClient.send(
+    new ChangePasswordCommand({
+      AccessToken: accessToken,
+      PreviousPassword: currentPassword,
+      ProposedPassword: newPassword,
+    })
+  );
+};
+
+export const deleteUserAccount = async () => {
+  assertCognitoConfigured();
+
+  const accessToken = sessionStorage.getItem("shopsphere_access_token");
+  if (!accessToken) {
+    throw new Error("Please sign in again to delete your account.");
+  }
+
+  return cognitoClient.send(
+    new DeleteUserCommand({
+      AccessToken: accessToken,
+    })
+  );
+};
+
 export const loginUser = async ({ email, password }) => {
   assertCognitoConfigured();
 
@@ -66,4 +140,24 @@ export const loginUser = async ({ email, password }) => {
     accessToken: res.AuthenticationResult.AccessToken,
     email,
   };
+};
+
+export const logoutUser = async (accessToken) => {
+  // Best-effort Cognito global sign-out (revokes refresh tokens)
+  if (isCognitoConfigured() && accessToken) {
+    try {
+      await cognitoClient.send(
+        new GlobalSignOutCommand({ AccessToken: accessToken })
+      );
+    } catch {
+      // Ignore if token is already expired
+    }
+  }
+
+  // Notify backend logout endpoint for audit logging
+  try {
+    await apiClient.post("/auth/logout");
+  } catch {
+    // Still clear client session even if API is unreachable
+  }
 };

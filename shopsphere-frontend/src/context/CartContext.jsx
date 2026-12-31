@@ -1,20 +1,29 @@
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import toast from "react-hot-toast";
 import { fetchCart, addToCart, updateCart, removeFromCart, checkoutCart } from "../api/cartApi";
+import { useAuth } from "./AuthContext";
 
 const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
+  const { isAuthenticated } = useAuth();
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [toast, setToast] = useState(null);
 
   const showToast = useCallback((message, type = "success") => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 3500);
+    if (type === "error") {
+      toast.error(message);
+    } else {
+      toast.success(message);
+    }
   }, []);
 
   const refreshCart = useCallback(async () => {
+    if (!isAuthenticated) {
+      setCartItems([]);
+      return;
+    }
     try {
       setLoading(true);
       const data = await fetchCart();
@@ -24,7 +33,7 @@ export const CartProvider = ({ children }) => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     refreshCart();
@@ -36,7 +45,7 @@ export const CartProvider = ({ children }) => {
       await addToCart(payload);
       await refreshCart();
       setIsCartOpen(true);
-      showToast(`Added ${payload.quantity} item(s) to cart (held 15 min)`);
+      showToast(`Added ${payload.quantity} item(s) to cart`);
     } catch (err) {
       showToast(err.message, "error");
     } finally {
@@ -77,7 +86,7 @@ export const CartProvider = ({ children }) => {
       const result = await checkoutCart();
       setCartItems([]);
       setIsCartOpen(false);
-      showToast("Order confirmed! Sent to EventBridge.");
+      showToast("Order placed successfully!");
       return result;
     } catch (err) {
       showToast(err.message, "error");
@@ -110,20 +119,6 @@ export const CartProvider = ({ children }) => {
       }}
     >
       {children}
-
-      {toast && (
-        <div className="fixed bottom-5 right-5 z-50 animate-fade-in">
-          <div
-            className={`rounded-xl px-4 py-3 text-sm font-medium shadow-lg border ${
-              toast.type === "error"
-                ? "bg-red-50 border-red-200 text-red-700"
-                : "bg-slate-900 border-slate-800 text-white"
-            }`}
-          >
-            {toast.message}
-          </div>
-        </div>
-      )}
     </CartContext.Provider>
   );
 };

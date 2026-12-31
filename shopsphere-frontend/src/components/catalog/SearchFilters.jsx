@@ -1,6 +1,6 @@
 import { Search, X } from "lucide-react";
 
-const CATEGORIES = ["All", "Electronics", "Fashion", "Accessories", "Home"];
+const CATEGORIES = ["All", "Electronics", "Fashion", "Accessories", "Home Appliances"];
 
 export default function SearchFilters({
   searchQuery,
@@ -44,7 +44,7 @@ export default function SearchFilters({
         </div>
         <button
           type="submit"
-          className="rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 cursor-pointer"
+          className="rounded-xl bg-stone-900 px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-amber-600 cursor-pointer"
         >
           Search
         </button>

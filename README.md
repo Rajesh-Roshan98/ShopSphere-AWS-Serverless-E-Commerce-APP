@@ -263,4 +263,3 @@ npm run build           # Builds production bundle into dist/
 - **Payment Gateway:** Integrate Stripe or Razorpay for live payment capture before publishing `CheckoutCompleted`.
 - **Order Lifecycle:** Add `SHIPPED` / `DELIVERED` / `CANCELLED` states and order cancellation endpoints.
 - **Transactional Emails:** Attach `shared/utils/mailer.js` to an EventBridge/SQS non-VPC email worker for welcome emails and order receipts.
-- **Optional Edge Hardening:** Enable AWS WAF and Amazon OpenSearch in production environments.

@@ -1,160 +1,122 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  User, Mail, ShieldCheck, Copy, Check, KeyRound,
-  ShoppingBag, Clock, Fingerprint, Save,
+  Mail,
+  CheckCircle2,
+  Package,
+  Settings,
+  ShoppingBag,
+  ShieldCheck,
+  ArrowRight,
 } from "lucide-react";
-import { getCurrentUserId, setCurrentUserId } from "../api/apiClient";
-import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 
 export default function ProfilePage() {
   const { user } = useAuth();
-  const { refreshCart, cartItems = [] } = useCart();
-  const [userIdInput, setUserIdInput] = useState(getCurrentUserId());
-  const [savedNotice, setSavedNotice] = useState(false);
-  const [copiedId, setCopiedId] = useState(false);
+  const { totalItems } = useCart();
 
-  const displayName = user?.name || "ShopSphere Member";
-  const displayEmail = user?.email || "Not signed in";
-  const userSub = user?.sub || getCurrentUserId();
-  const initials = displayName
+  const initials = (user?.name || user?.email || "U")
     .split(" ")
-    .map((n) => n[0])
+    .map((p) => p[0])
     .join("")
-    .toUpperCase()
-    .slice(0, 2);
-
-  const sessionExpiry = user?.exp
-    ? new Date(user.exp * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    : "—";
-
-  const handleCopySub = () => {
-    navigator.clipboard.writeText(userSub);
-    setCopiedId(true);
-    setTimeout(() => setCopiedId(false), 2000);
-  };
-
-  const handleSwitchUser = (e) => {
-    e.preventDefault();
-    if (!userIdInput.trim()) return;
-    setCurrentUserId(userIdInput.trim());
-    refreshCart();
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 2500);
-  };
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
-      {/* Page Header */}
-      <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Account Profile</h1>
-        <p className="text-sm text-slate-500">Manage your Amazon Cognito identity and session details.</p>
-      </div>
-
-      {/* Identity Hero Card */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="h-20 bg-gradient-to-r from-indigo-600 via-violet-600 to-slate-900" />
-        <div className="px-6 pb-6">
-          <div className="-mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex items-end gap-4">
-              <div className="flex h-18 w-18 items-center justify-center rounded-2xl border-4 border-white bg-indigo-600 text-xl font-bold text-white shadow-sm">
-                {initials}
-              </div>
-              <div className="pt-12 pb-1">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-bold text-slate-900">{displayName}</h2>
-                  {user?.emailVerified && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                      <ShieldCheck className="h-3 w-3" /> Verified
-                    </span>
-                  )}
-                </div>
-                <p className="flex items-center gap-1.5 text-sm text-slate-500">
-                  <Mail className="h-3.5 w-3.5" /> {displayEmail}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex gap-2">
-              <Link
-                to="/orders"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-600 transition"
-              >
-                <ShoppingBag className="h-3.5 w-3.5" /> View Orders
-              </Link>
-            </div>
-          </div>
-
-          {/* Stats / Metadata Grid */}
-          <div className="mt-6 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
-            <div className="rounded-xl bg-slate-50 p-3.5">
-              <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                <Fingerprint className="h-3.5 w-3.5 text-indigo-500" /> Cognito User ID (sub)
-              </p>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <code className="truncate text-xs font-semibold text-slate-800">{userSub}</code>
-                <button
-                  type="button"
-                  onClick={handleCopySub}
-                  className="text-slate-400 hover:text-indigo-600 cursor-pointer"
-                  title="Copy User ID"
-                >
-                  {copiedId ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                </button>
-              </div>
-            </div>
-
-            <div className="rounded-xl bg-slate-50 p-3.5">
-              <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                <Clock className="h-3.5 w-3.5 text-indigo-500" /> Session Token Expires
-              </p>
-              <p className="mt-1 text-sm font-semibold text-slate-800">{sessionExpiry}</p>
-            </div>
-
-            <div className="rounded-xl bg-slate-50 p-3.5">
-              <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                <ShoppingBag className="h-3.5 w-3.5 text-indigo-500" /> Items in Cart
-              </p>
-              <p className="mt-1 text-sm font-semibold text-slate-800">{cartItems.length} item(s)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <form
-        onSubmit={handleSwitchUser}
-        className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
-      >
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-          <KeyRound className="h-4 w-4 text-indigo-600" /> Active `x-user-id` Header
-        </div>
-        <p className="mt-1 text-xs text-slate-500">
-          Useful for testing DynamoDB Cart & RDS MySQL Orders across different users before
-          adding Amazon Cognito authentication.
-        </p>
-
-        <div className="mt-4 flex gap-3">
-          <input
-            type="text"
-            value={userIdInput}
-            onChange={(e) => setUserIdInput(e.target.value)}
-            className="flex-1 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
-          />
-          <button
-            type="submit"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-600 cursor-pointer"
-          >
-            <Save className="h-4 w-4" /> Apply
-          </button>
-        </div>
-
-        {savedNotice && (
-          <p className="mt-2 text-xs font-semibold text-emerald-600">
-            Switched active user ID to {userIdInput}
+    <div className="w-full bg-stone-50 pb-16">
+      <section className="w-full border-b border-stone-200 bg-gradient-to-br from-stone-100 via-amber-50/40 to-stone-50 px-4 py-12 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
+            Account
           </p>
-        )}
-      </form>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+            My Profile
+          </h1>
+          <p className="mt-2 text-sm text-stone-600">
+            View your personal details, account status, and quick shortcuts.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-4 pt-10 sm:px-8">
+        <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xs">
+          <div className="h-28 w-full bg-gradient-to-r from-stone-950 via-stone-900 to-amber-900" />
+          <div className="px-6 pb-8 sm:px-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="flex items-start gap-4">
+                <div className="-mt-10 flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-stone-900 text-2xl font-extrabold text-amber-400 shadow-md">
+                  {initials}
+                </div>
+                <div className="pt-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-xl font-extrabold text-stone-900">
+                      {user?.name || "ShopSphere Member"}
+                    </h2>
+                    {user?.emailVerified && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        Verified
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-stone-500">
+                    <Mail className="h-3.5 w-3.5 text-amber-600" />
+                    {user?.email || "—"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5 pt-2 sm:pt-0">
+                <Link
+                  to="/settings"
+                  className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 transition hover:border-amber-400"
+                >
+                  <Settings className="h-3.5 w-3.5" />
+                  Settings
+                </Link>
+                <Link
+                  to="/orders"
+                  className="inline-flex items-center gap-2 rounded-full bg-stone-900 px-5 py-2 text-xs font-semibold text-white transition hover:bg-amber-600"
+                >
+                  <Package className="h-3.5 w-3.5" />
+                  View Orders
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-stone-500">
+                  <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                  Account Status
+                </div>
+                <p className="mt-2 text-base font-bold text-stone-900">Active &amp; Protected</p>
+              </div>
+
+              <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-stone-500">
+                  <ShoppingBag className="h-4 w-4 text-amber-600" />
+                  Items in Cart
+                </div>
+                <p className="mt-2 text-base font-bold text-stone-900">{totalItems} item(s)</p>
+              </div>
+
+              <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-stone-500">
+                  <Package className="h-4 w-4 text-stone-700" />
+                  Orders &amp; History
+                </div>
+                <Link
+                  to="/orders"
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-amber-700 hover:underline"
+                >
+                  Open Order History <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

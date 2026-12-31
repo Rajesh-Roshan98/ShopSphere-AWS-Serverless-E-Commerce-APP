@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { Tag, Package, ArrowRight } from "lucide-react";
+import { useSettings } from "../../context/SettingsContext";
 
 export default function ProductCard({ product }) {
+  const { formatMoney } = useSettings();
   const lowStock = product.stock <= 10;
 
   return (
@@ -16,6 +18,11 @@ export default function ProductCard({ product }) {
             "https://placehold.co/900x600/f1f5f9/334155?text=Product"
           }
           alt={product.title}
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src =
+              "https://placehold.co/900x600/f1f5f9/334155?text=Product";
+          }}
           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />
         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-xs backdrop-blur-xs">
@@ -41,7 +48,7 @@ export default function ProductCard({ product }) {
         <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 mt-5">
           <div>
             <p className="text-lg font-extrabold text-slate-900">
-              ₹{Number(product.price).toLocaleString("en-IN")}
+              {formatMoney(product.price)}
             </p>
             <p className="flex items-center gap-1 text-xs text-slate-500">
               <Package className="h-3 w-3" /> {product.stock} in stock

@@ -37,7 +37,7 @@ apiClient.interceptors.request.use((config) => {
   const token = sessionStorage.getItem("shopsphere_id_token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
-  } else {
+  } else if (import.meta.env.DEV) {
     config.headers["x-user-id"] = getCurrentUserId();
   }
   return config;
@@ -47,6 +47,15 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response.data?.data ?? response.data,
   (error) => {
+    if (error.response?.status === 401) {
+      sessionStorage.removeItem("shopsphere_id_token");
+      sessionStorage.removeItem("shopsphere_access_token");
+      sessionStorage.removeItem("shopsphere_user_email");
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
+        window.dispatchEvent(new Event("shopsphere:unauthorized"));
+      }
+    }
+
     const message =
       error.response?.data?.error?.message ||
       error.message ||

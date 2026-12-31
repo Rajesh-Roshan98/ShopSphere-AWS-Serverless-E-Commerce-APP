@@ -3,10 +3,12 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Tag, Package, ShieldCheck, Minus, Plus, ShoppingCart } from "lucide-react";
 import { fetchProductById } from "../api/catalogApi";
 import { useCart } from "../context/CartContext";
+import { useSettings } from "../context/SettingsContext";
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const { handleAddToCart, loading: cartLoading } = useCart();
+  const { formatMoney } = useSettings();
 
   const [product, setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
@@ -67,6 +69,11 @@ export default function ProductDetailsPage() {
                 "https://placehold.co/1200x800/f1f5f9/334155?text=Product"
               }
               alt={product.title}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src =
+                  "https://placehold.co/1200x800/f1f5f9/334155?text=Product";
+              }}
               className="h-72 w-full object-cover sm:h-96"
             />
             <div className="p-6 sm:p-8">
@@ -88,7 +95,7 @@ export default function ProductDetailsPage() {
 
               <div className="mt-6 border-t border-slate-100 pt-6 text-sm leading-relaxed text-slate-600">
                 {product.description ||
-                  "Add to cart to reserve stock for 15 minutes via DynamoDB TTL and Amazon SQS while you complete checkout."}
+                  "Handpicked everyday essential with fast delivery and easy 30-day returns."}
               </div>
             </div>
           </div>
@@ -100,7 +107,7 @@ export default function ProductDetailsPage() {
               Unit Price
             </p>
             <p className="mt-1 text-3xl font-extrabold text-slate-900">
-              ₹{Number(product.price).toLocaleString("en-IN")}
+              {formatMoney(product.price)}
               <span className="text-sm font-normal text-slate-500"> / item</span>
             </p>
 
@@ -128,7 +135,7 @@ export default function ProductDetailsPage() {
             <div className="mt-4 flex items-center justify-between text-sm">
               <span className="text-slate-600">Total</span>
               <span className="text-lg font-bold text-slate-900">
-                ₹{(product.price * quantity).toLocaleString("en-IN")}
+                {formatMoney(product.price * quantity)}
               </span>
             </div>
 
@@ -140,16 +147,17 @@ export default function ProductDetailsPage() {
                   title: product.title,
                   price: product.price,
                   quantity,
+                  imageUrl: product.imageUrl,
                 })
               }
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-stone-900 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-amber-600 disabled:opacity-50 cursor-pointer"
             >
               <ShoppingCart className="h-4 w-4" />
-              {product.stock > 0 ? "Add to Cart (15-min hold)" : "Out of Stock"}
+              {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
             </button>
 
             <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" /> Instant confirmation via EventBridge
+              <ShieldCheck className="h-4 w-4 text-emerald-600" /> Fast, protected checkout
             </p>
           </div>
         </div>

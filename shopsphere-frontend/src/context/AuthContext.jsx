@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from "react";
-import { loginUser, signUpUser, confirmUserSignUp } from "../api/authApi";
+import { createContext, useContext, useEffect, useState } from "react";
+import { loginUser, signUpUser, confirmUserSignUp, logoutUser } from "../api/authApi";
 
 const AuthContext = createContext(null);
 
@@ -29,6 +29,9 @@ export const AuthProvider = ({ children }) => {
       exp: claims.exp || null,
     };
     sessionStorage.setItem("shopsphere_id_token", result.idToken);
+    if (result.accessToken) {
+      sessionStorage.setItem("shopsphere_access_token", result.accessToken);
+    }
     sessionStorage.setItem("shopsphere_auth_user", JSON.stringify(authUser));
     setUser(authUser);
     return result;
@@ -37,11 +40,25 @@ export const AuthProvider = ({ children }) => {
   const register = async (payload) => signUpUser(payload);
   const confirmRegistration = async (payload) => confirmUserSignUp(payload);
 
-  const logout = () => {
+  const clearSession = () => {
     sessionStorage.removeItem("shopsphere_id_token");
+    sessionStorage.removeItem("shopsphere_access_token");
     sessionStorage.removeItem("shopsphere_auth_user");
     setUser(null);
   };
+
+  const logout = async () => {
+    const accessToken = sessionStorage.getItem("shopsphere_access_token");
+    await logoutUser(accessToken);
+    clearSession();
+  };
+
+  useEffect(() => {
+    const handleUnauthorized = () => clearSession();
+    window.addEventListener("shopsphere:unauthorized", handleUnauthorized);
+    return () =>
+      window.removeEventListener("shopsphere:unauthorized", handleUnauthorized);
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, isAuthenticated: Boolean(user), login, register, confirmRegistration, logout }}>
