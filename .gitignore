@@ -5,6 +5,7 @@
 *.pem
 *.ppk
 *.key
+*.crt
 
 # Dependencies
 node_modules/
@@ -15,18 +16,24 @@ node_modules/
 dist/
 build/
 *.zip
-*.tfstate
-*.tfstate.*
-.terraform/
-.terraform.lock.hcl
 
-# Terraform (excluded from this repo push)
-shopsphere-backend/terraform/
-shopsphere-backend/terraform-lambdas/
+# Terraform & infrastructure state/plans (excluded from public repo push)
+Terraform/
+terraform/
 **/terraform/
 **/terraform-lambdas/
 *.tf
+*.tf.disabled
 *.tfvars
+*.tfstate
+*.tfstate.*
+*.tfplan
+plan.txt
+.terraform/
+.terraform.lock.hcl
+
+# Local print-ready HTML doc (keep PDF & README architecture image)
+docs/ShopSphere-Documentation.html
 
 # Logs & OS / IDE files
 logs/
