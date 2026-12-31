@@ -1,5 +1,8 @@
 const { UpdateCommand } = require("@aws-sdk/lib-dynamodb");
 const { docClient } = require("../../../shared/clients/dynamoClient");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("catalog-service");
 
 exports.handler = async (event) => {
   const batchItemFailures = [];
@@ -22,7 +25,7 @@ exports.handler = async (event) => {
         })
       );
     } catch (err) {
-      console.error(`Failed SQS message ${record.messageId}:`, err);
+      logger.error("Failed SQS inventory message", err, {}, { messageId: record.messageId });
       batchItemFailures.push({ itemIdentifier: record.messageId });
     }
   }

@@ -2,6 +2,9 @@
 const { getPool } = require("../../../shared/clients/mysqlClient");
 const { success, error } = require("../../../shared/utils/response");
 const { getUserId } = require("../../../shared/utils/auth");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("order-service");
 
 exports.handler = async (event) => {
   try {
@@ -15,7 +18,7 @@ exports.handler = async (event) => {
     if (rows.length === 0) return error(404, "User not found");
     return success(200, rows[0]);
   } catch (err) {
-    console.error("getUserProfile error:", err);
+    logger.error("getUserProfile error", err, event, { status: 500 });
     return error(500, "Failed to fetch profile");
   }
 };

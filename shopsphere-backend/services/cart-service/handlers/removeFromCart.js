@@ -3,6 +3,9 @@ const { docClient } = require("../../../shared/clients/dynamoClient");
 const { sendSQSMessage } = require("../../../shared/clients/sqsClient");
 const { success, error } = require("../../../shared/utils/response");
 const { getUserId } = require("../../../shared/utils/auth");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("cart-service");
 
 exports.handler = async (event) => {
   try {
@@ -29,7 +32,7 @@ exports.handler = async (event) => {
 
     return success(200, { message: "Item removed from cart" });
   } catch (err) {
-    console.error("removeFromCart error:", err);
+    logger.error("removeFromCart error", err, event, { status: 500 });
     return error(500, "Failed to remove item");
   }
 };

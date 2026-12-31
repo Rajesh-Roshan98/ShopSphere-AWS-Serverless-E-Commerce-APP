@@ -1,4 +1,7 @@
 const { getPool } = require("../../../shared/clients/mysqlClient");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("order-service");
 
 /**
  * AWS Cognito Post-Confirmation Lambda Trigger
@@ -12,10 +15,7 @@ exports.handler = async (event) => {
     userAttributes?.name || email?.split("@")[0] || "ShopSphere User";
 
   if (!userId || !email) {
-    console.error(
-      "syncCognitoUser: Missing sub or email in Cognito event",
-      event,
-    );
+    logger.warn("syncCognitoUser: Missing sub or email in Cognito event", event);
     return event;
   }
 
@@ -31,10 +31,10 @@ exports.handler = async (event) => {
       [userId, fullName, email],
     );
 
-    console.log(`Synced Cognito user ${userId} (${email}) to RDS MySQL`);
+    logger.info("Synced Cognito user to RDS MySQL", event, { userId, email });
     return event; // Cognito requires returning the original event object
   } catch (err) {
-    console.error("syncCognitoUser RDS error:", err);
+    logger.error("syncCognitoUser RDS error", err, event, { userId });
     throw err;
   }
 };

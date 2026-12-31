@@ -2,6 +2,9 @@ const { QueryCommand } = require("@aws-sdk/lib-dynamodb");
 const { docClient } = require("../../../shared/clients/dynamoClient");
 const { success, error } = require("../../../shared/utils/response");
 const { getUserId } = require("../../../shared/utils/auth");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("cart-service");
 
 exports.handler = async (event) => {
   try {
@@ -18,7 +21,7 @@ exports.handler = async (event) => {
 
     return success(200, result.Items || []);
   } catch (err) {
-    console.error("getCart error:", err);
+    logger.error("getCart error", err, event, { status: 500 });
     return error(500, "Failed to fetch cart");
   }
 };

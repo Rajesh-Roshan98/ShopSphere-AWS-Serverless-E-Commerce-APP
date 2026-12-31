@@ -1,7 +1,10 @@
 const { getPool } = require("../../../shared/clients/mysqlClient");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("order-service");
 
 exports.handler = async (event) => {
-  console.log("RECEIVED EVENT:", JSON.stringify(event));
+  logger.info("processOrderEvent received event", {}, { recordCount: event.Records?.length });
 
   const raw = Array.isArray(event) ? event[0] : (event.Records ? event.Records[0] : event);
   const parsed = typeof raw.body === "string" ? JSON.parse(raw.body) : raw;
@@ -9,10 +12,10 @@ exports.handler = async (event) => {
     ? (typeof parsed.detail === "string" ? JSON.parse(parsed.detail) : parsed.detail)
     : parsed;
 
-  const { userId, items, totalAmount, email } = detail;
+  const { userId, items, totalAmount, email, idempotencyKey } = detail;
 
   if (!userId || !Array.isArray(items) || items.length === 0 || totalAmount === undefined) {
-    console.warn("Skipping non-order event:", JSON.stringify(detail));
+    logger.warn("Skipping non-order event", {}, { detail });
     return;
   }
 
@@ -29,8 +32,8 @@ exports.handler = async (event) => {
     );
 
     const [orderRes] = await connection.execute(
-      "INSERT INTO orders (user_id, total_amount, status) VALUES (?, ?, 'CONFIRMED')",
-      [userId, totalAmount],
+      "INSERT INTO orders (user_id, idempotency_key, total_amount, status) VALUES (?, ?, ?, 'CONFIRMED')",
+      [userId, idempotencyKey || null, totalAmount],
     );
     const orderId = orderRes.insertId;
 
@@ -42,11 +45,16 @@ exports.handler = async (event) => {
     }
 
     await connection.commit();
-    console.log(`Order ${orderId} confirmed for user ${userId}`);
+    logger.info("Order confirmed", {}, { orderId, userId, idempotencyKey });
   } catch (err) {
     await connection.rollback();
-    console.error("processOrderEvent failed:", err);
-    throw err; // Forces EventBridge to retry or send to Dead Letter Queue
+    // Duplicate idempotency_key means this checkout event was already processed
+    if (err?.code === "ER_DUP_ENTRY" && idempotencyKey) {
+      logger.warn("Duplicate order event skipped (idempotent)", {}, { userId, idempotencyKey });
+      return;
+    }
+    logger.error("processOrderEvent failed", err, {}, { userId, idempotencyKey });
+    throw err; // Forces EventBridge/SQS to retry or send to Dead Letter Queue
   } finally {
     connection.release();
   }

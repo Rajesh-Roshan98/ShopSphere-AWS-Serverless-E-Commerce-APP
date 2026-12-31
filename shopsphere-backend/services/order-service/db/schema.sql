@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS orders (
   order_id INT AUTO_INCREMENT PRIMARY KEY,
   user_id VARCHAR(64) NOT NULL,
+  idempotency_key VARCHAR(64) UNIQUE,
   total_amount DECIMAL(10, 2) NOT NULL,
   status VARCHAR(30) DEFAULT 'CONFIRMED',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22,4 +23,17 @@ CREATE TABLE IF NOT EXISTS order_items (
   quantity INT NOT NULL,
   price DECIMAL(10, 2) NOT NULL,
   CONSTRAINT fk_order_items_order FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS user_settings (
+  user_id VARCHAR(64) PRIMARY KEY,
+  order_updates BOOLEAN DEFAULT TRUE,
+  shipping_alerts BOOLEAN DEFAULT TRUE,
+  price_drops BOOLEAN DEFAULT TRUE,
+  email_promotions BOOLEAN DEFAULT FALSE,
+  currency VARCHAR(10) DEFAULT 'INR',
+  language VARCHAR(16) DEFAULT 'en-IN',
+  timezone VARCHAR(64) DEFAULT 'Asia/Kolkata',
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_settings_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );

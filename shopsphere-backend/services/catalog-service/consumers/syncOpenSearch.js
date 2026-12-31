@@ -1,5 +1,8 @@
 const { unmarshall } = require("@aws-sdk/util-dynamodb");
 const { openSearchClient } = require("../../../shared/clients/openSearchClient");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("catalog-service");
 
 const INDEX_NAME = process.env.OPENSEARCH_INDEX || "products";
 
@@ -21,7 +24,7 @@ exports.handler = async (event) => {
             id: oldImage.productId,
             ignore: [404],
           });
-          console.log(`Removed product ${oldImage.productId} from OpenSearch`);
+          logger.info("Removed product from OpenSearch", {}, { productId: oldImage.productId });
         }
       } else if (record.eventName === "INSERT" || record.eventName === "MODIFY") {
         const newImage = unmarshall(record.dynamodb.NewImage);
@@ -42,11 +45,11 @@ exports.handler = async (event) => {
             },
             refresh: true,
           });
-          console.log(`Indexed product ${newImage.productId} into OpenSearch`);
+          logger.info("Indexed product into OpenSearch", {}, { productId: newImage.productId });
         }
       }
     } catch (err) {
-      console.error(`OpenSearch sync failed for record ${seqNum}:`, err);
+      logger.error("OpenSearch sync failed for record", err, {}, { sequenceNumber: seqNum });
       if (seqNum) {
         batchItemFailures.push({ itemIdentifier: seqNum });
       }

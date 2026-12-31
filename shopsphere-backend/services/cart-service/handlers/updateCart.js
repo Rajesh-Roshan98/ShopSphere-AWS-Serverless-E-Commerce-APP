@@ -3,13 +3,22 @@ const { docClient } = require("../../../shared/clients/dynamoClient");
 const { getUserId } = require("../../../shared/utils/auth");
 const { success, error } = require("../../../shared/utils/response");
 const { parseBody, validateRequiredFields } = require("../../../shared/utils/validator");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("cart-service");
 
 exports.handler = async (event) => {
   try {
     const userId = getUserId(event);
     if (!userId) return error(401, "Unauthorized");
 
-    const body = parseBody(event);
+    let body;
+    try {
+      body = parseBody(event);
+    } catch {
+      return error(400, "Invalid JSON payload");
+    }
+
     const validationError = validateRequiredFields(body, ["productId", "quantity"]);
     if (validationError) return error(400, validationError);
 
@@ -33,7 +42,7 @@ exports.handler = async (event) => {
 
     return success(200, result.Attributes);
   } catch (err) {
-    console.error("updateCart error:", err);
+    logger.error("updateCart error", err, event, { status: 500 });
     return error(500, "Failed to update cart quantity");
   }
 };

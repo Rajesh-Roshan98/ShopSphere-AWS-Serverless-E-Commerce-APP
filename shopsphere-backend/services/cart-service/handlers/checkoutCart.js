@@ -1,8 +1,12 @@
 const { QueryCommand, BatchWriteCommand } = require("@aws-sdk/lib-dynamodb");
+const { v4: uuidv4 } = require("uuid");
 const { docClient } = require("../../../shared/clients/dynamoClient");
 const { publishEvent } = require("../../../shared/clients/eventBridgeClient");
 const { getUserId } = require("../../../shared/utils/auth");
 const { success, error } = require("../../../shared/utils/response");
+const { createLogger } = require("../../../shared/utils/logger");
+
+const logger = createLogger("cart-service");
 
 exports.handler = async (event) => {
   try {
@@ -21,9 +25,14 @@ exports.handler = async (event) => {
     if (items.length === 0) return error(400, "Cart is empty");
 
     const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const idempotencyKey =
+      event.headers?.["idempotency-key"] ||
+      event.headers?.["Idempotency-Key"] ||
+      uuidv4();
 
-    // 1. Publish checkout event to EventBridge
+    // 1. Publish checkout event to EventBridge with idempotencyKey
     await publishEvent("shopsphere.cart", "CheckoutCompleted", {
+      idempotencyKey,
       userId,
       items,
       totalAmount,
@@ -41,9 +50,9 @@ exports.handler = async (event) => {
       })
     );
 
-    return success(202, { message: "Checkout initiated", totalAmount });
+    return success(202, { message: "Checkout initiated", idempotencyKey, totalAmount });
   } catch (err) {
-    console.error("checkoutCart error:", err);
+    logger.error("checkoutCart error", err, event, { status: 500 });
     return error(500, "Checkout failed");
   }
 };

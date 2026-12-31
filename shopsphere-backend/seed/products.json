@@ -7,7 +7,7 @@
     "description": "Over-ear Bluetooth headphones with 40-hour battery life and active noise cancellation.",
     "price": 4999,
     "stock": 45,
-    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Wireless+Headphones"
+    "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&h=600&q=80"
   },
   {
     "productId": "prod-102",
@@ -17,7 +17,7 @@
     "description": "Hot-swappable tactile switches with compact 75% aluminum layout and USB-C.",
     "price": 3299,
     "stock": 30,
-    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Mechanical+Keyboard"
+    "imageUrl": "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&h=600&q=80"
   },
   {
     "productId": "prod-103",
@@ -27,7 +27,7 @@
     "description": "Breathable 100% combed cotton everyday tee in classic matte black.",
     "price": 799,
     "stock": 120,
-    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Cotton+T-Shirt"
+    "imageUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&h=600&q=80"
   },
   {
     "productId": "prod-104",
@@ -37,6 +37,486 @@
     "description": "Water-resistant outer shell with shock-absorbing corner protection.",
     "price": 1299,
     "stock": 25,
-    "imageUrl": "https://placehold.co/900x600/f1f5f9/334155?text=Laptop+Sleeve"
+    "imageUrl": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-105",
+    "title": "True Wireless Earbuds (ANC)",
+    "brand": "SoundPeak",
+    "category": "Electronics",
+    "description": "Compact TWS earbuds with quad-mic environmental noise cancellation and fast charging case.",
+    "price": 2499,
+    "stock": 65,
+    "imageUrl": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-106",
+    "title": "27-Inch QHD IPS Monitor",
+    "brand": "PixelView",
+    "category": "Electronics",
+    "description": "2560x1440 resolution, 165Hz refresh rate, and thin-bezel design for work and gaming.",
+    "price": 18999,
+    "stock": 18,
+    "imageUrl": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-107",
+    "title": "Dual-Mode Wireless Mouse (Type-C)",
+    "brand": "GlideTech",
+    "category": "Electronics",
+    "description": "Ergonomic rechargeable mouse supporting both 2.4GHz dongle and Bluetooth 5.2.",
+    "price": 1199,
+    "stock": 80,
+    "imageUrl": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-108",
+    "title": "1TB Portable NVMe SSD",
+    "brand": "DataVault",
+    "category": "Electronics",
+    "description": "High-speed USB 3.2 Gen 2 external solid-state drive with shockproof aluminum casing.",
+    "price": 6499,
+    "stock": 35,
+    "imageUrl": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-109",
+    "title": "65W GaN Fast Wall Charger",
+    "brand": "VoltEdge",
+    "category": "Electronics",
+    "description": "Compact 3-port USB-C and USB-A power delivery adapter for laptops and smartphones.",
+    "price": 1999,
+    "stock": 55,
+    "imageUrl": "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-110",
+    "title": "Full HD 1080p Webcam",
+    "brand": "ClearFrame",
+    "category": "Electronics",
+    "description": "Autofocus USB webcam with dual noise-reducing microphones and privacy shutter.",
+    "price": 2199,
+    "stock": 40,
+    "imageUrl": "https://images.unsplash.com/photo-1587826080692-f439cd0b70da?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-111",
+    "title": "Portable Bluetooth Speaker (20W)",
+    "brand": "BassWave",
+    "category": "Electronics",
+    "description": "IPX7 waterproof outdoor speaker with deep passive radiators and 16-hour playback.",
+    "price": 2999,
+    "stock": 50,
+    "imageUrl": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-112",
+    "title": "20000mAh Power Bank (22.5W)",
+    "brand": "VoltEdge",
+    "category": "Electronics",
+    "description": "Slim lithium-polymer portable charger with LED battery display and two-way fast charging.",
+    "price": 1699,
+    "stock": 75,
+    "imageUrl": "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-113",
+    "title": "USB Condenser Studio Microphone",
+    "brand": "SoundPeak",
+    "category": "Electronics",
+    "description": "Cardioid pickup pattern mic with tap-to-mute button and sturdy desk stand.",
+    "price": 3499,
+    "stock": 22,
+    "imageUrl": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-114",
+    "title": "Wi-Fi 6 Dual-Band Router",
+    "brand": "NetPulse",
+    "category": "Electronics",
+    "description": "AX3000 gigabit wireless router with four high-gain antennas for wide home coverage.",
+    "price": 4299,
+    "stock": 28,
+    "imageUrl": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-115",
+    "title": "Smartwatch with AMOLED Display",
+    "brand": "PulseTrack",
+    "category": "Electronics",
+    "description": "1.43-inch always-on screen, SpO2 monitoring, heart-rate tracking, and Bluetooth calling.",
+    "price": 3799,
+    "stock": 48,
+    "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-116",
+    "title": "Digital Air Fryer (4.5 Liters)",
+    "brand": "CrispMate",
+    "category": "Home Appliances",
+    "description": "Touchscreen air fryer with 8 preset cooking modes and dishwasher-safe non-stick basket.",
+    "price": 5499,
+    "stock": 30,
+    "imageUrl": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-117",
+    "title": "Stainless Steel Electric Kettle (1.8L)",
+    "brand": "BrewHome",
+    "category": "Home Appliances",
+    "description": "1500W rapid-boil cordless kettle with auto shut-off and boil-dry protection.",
+    "price": 999,
+    "stock": 90,
+    "imageUrl": "https://images.unsplash.com/photo-1594213114663-d94db9b17125?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-118",
+    "title": "750W Mixer Grinder (3 Jars)",
+    "brand": "KitchenPro",
+    "category": "Home Appliances",
+    "description": "Heavy-duty copper motor grinder with stainless steel jars for wet and dry blending.",
+    "price": 3199,
+    "stock": 42,
+    "imageUrl": "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-119",
+    "title": "HEPA Air Purifier (Room)",
+    "brand": "PureAir",
+    "category": "Home Appliances",
+    "description": "True HEPA H13 filtration capturing 99.97% of dust, allergens, and odors.",
+    "price": 8999,
+    "stock": 16,
+    "imageUrl": "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-120",
+    "title": "Cordless Stick Vacuum Cleaner",
+    "brand": "CleanSweep",
+    "category": "Home Appliances",
+    "description": "Lightweight rechargeable vacuum with motorized floor brush and 40-minute runtime.",
+    "price": 7499,
+    "stock": 20,
+    "imageUrl": "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-121",
+    "title": "20L Solo Microwave Oven",
+    "brand": "HeatWave",
+    "category": "Home Appliances",
+    "description": "Compact countertop microwave with 5 power levels, defrost timer, and glass turntable.",
+    "price": 5999,
+    "stock": 24,
+    "imageUrl": "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-122",
+    "title": "Induction Cooktop (2000W)",
+    "brand": "CookEase",
+    "category": "Home Appliances",
+    "description": "Energy-efficient crystal glass cooktop with push-button presets and timer.",
+    "price": 2299,
+    "stock": 50,
+    "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-123",
+    "title": "Handheld Garment Steamer",
+    "brand": "SmoothPress",
+    "category": "Home Appliances",
+    "description": "30-second quick-heat vertical steamer safe for cotton, silk, and linen fabrics.",
+    "price": 1799,
+    "stock": 38,
+    "imageUrl": "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-124",
+    "title": "Drip Coffee Maker (6 Cups)",
+    "brand": "BrewHome",
+    "category": "Home Appliances",
+    "description": "Programmable filter coffee machine with warming plate and reusable mesh basket.",
+    "price": 2499,
+    "stock": 33,
+    "imageUrl": "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-125",
+    "title": "2-Slice Pop-Up Toaster",
+    "brand": "CrispMate",
+    "category": "Home Appliances",
+    "description": "Stainless steel toaster with 6 browning controls and removable crumb tray.",
+    "price": 1499,
+    "stock": 44,
+    "imageUrl": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-126",
+    "title": "Automatic Electric Rice Cooker (1.8L)",
+    "brand": "KitchenPro",
+    "category": "Home Appliances",
+    "description": "One-touch rice cooker with keep-warm mode and included steaming basket.",
+    "price": 2199,
+    "stock": 40,
+    "imageUrl": "https://images.unsplash.com/photo-1544233726-9f1d2b27be8b?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-127",
+    "title": "Tabletop Water Purifier (RO+UV)",
+    "brand": "AquaClear",
+    "category": "Home Appliances",
+    "description": "7-liter storage multi-stage purifier designed for safe drinking water at home.",
+    "price": 10999,
+    "stock": 14,
+    "imageUrl": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-128",
+    "title": "BLDC Energy-Saving Ceiling Fan",
+    "brand": "AeroSpin",
+    "category": "Home Appliances",
+    "description": "1200mm remote-controlled ceiling fan consuming only 28W at full speed.",
+    "price": 3299,
+    "stock": 36,
+    "imageUrl": "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-129",
+    "title": "Slim Tapered Denim Jeans",
+    "brand": "UrbanThread",
+    "category": "Fashion",
+    "description": "Stretch-comfort dark indigo denim built for everyday durability and clean fit.",
+    "price": 1899,
+    "stock": 60,
+    "imageUrl": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-130",
+    "title": "Oxford Button-Down Shirt",
+    "brand": "NordicWeave",
+    "category": "Fashion",
+    "description": "Crisp white long-sleeve cotton Oxford shirt suited for office and casual wear.",
+    "price": 1499,
+    "stock": 52,
+    "imageUrl": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-131",
+    "title": "Fleece Pullover Hoodie",
+    "brand": "StreetForm",
+    "category": "Fashion",
+    "description": "Heavyweight charcoal brushed-fleece hoodie with kangaroo pocket and ribbed cuffs.",
+    "price": 1699,
+    "stock": 45,
+    "imageUrl": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-132",
+    "title": "Chino Casual Trousers",
+    "brand": "UrbanThread",
+    "category": "Fashion",
+    "description": "Mid-rise khaki cotton-twill chinos with slight stretch and tapered ankle.",
+    "price": 1599,
+    "stock": 58,
+    "imageUrl": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-133",
+    "title": "Lightweight Bomber Jacket",
+    "brand": "StreetForm",
+    "category": "Fashion",
+    "description": "Water-repellent olive zip-up bomber jacket with utility sleeve pocket.",
+    "price": 2499,
+    "stock": 27,
+    "imageUrl": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-134",
+    "title": "Pique Polo T-Shirt",
+    "brand": "NordicWeave",
+    "category": "Fashion",
+    "description": "Classic navy blue breathable polo with flat-knit collar and two-button placket.",
+    "price": 999,
+    "stock": 85,
+    "imageUrl": "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-135",
+    "title": "Minimalist White Sneakers",
+    "brand": "StrideLab",
+    "category": "Fashion",
+    "description": "Clean low-top faux leather sneakers with cushioned memory-foam insole.",
+    "price": 2299,
+    "stock": 40,
+    "imageUrl": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-136",
+    "title": "Athleisure Joggers",
+    "brand": "StrideLab",
+    "category": "Fashion",
+    "description": "Moisture-wicking knit track pants with zip pockets and drawstring waistband.",
+    "price": 1299,
+    "stock": 70,
+    "imageUrl": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-137",
+    "title": "Linen Blend Resort Shirt",
+    "brand": "CoastLine",
+    "category": "Fashion",
+    "description": "Airy half-sleeve sage green linen-cotton shirt ideal for warm weather.",
+    "price": 1399,
+    "stock": 48,
+    "imageUrl": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-138",
+    "title": "Knitted Crewneck Sweater",
+    "brand": "NordicWeave",
+    "category": "Fashion",
+    "description": "Soft acrylic-wool blend sweater in warm oatmeal tone for layering.",
+    "price": 1799,
+    "stock": 32,
+    "imageUrl": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-139",
+    "title": "Running Mesh Sports Shoes",
+    "brand": "StrideLab",
+    "category": "Fashion",
+    "description": "Lightweight breathable mesh trainers with high-rebound EVA midsole.",
+    "price": 2799,
+    "stock": 36,
+    "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-140",
+    "title": "Cotton Cargo Shorts",
+    "brand": "CoastLine",
+    "category": "Fashion",
+    "description": "Relaxed-fit stone grey cargo shorts with six functional pockets.",
+    "price": 1099,
+    "stock": 54,
+    "imageUrl": "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-141",
+    "title": "RFID-Blocking Leather Wallet",
+    "brand": "CarryCore",
+    "category": "Accessories",
+    "description": "Slim bifold full-grain leather wallet holding up to 8 cards and cash.",
+    "price": 899,
+    "stock": 95,
+    "imageUrl": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-142",
+    "title": "Polarized UV400 Sunglasses",
+    "brand": "SunShade",
+    "category": "Accessories",
+    "description": "Classic matte-black square frame sunglasses with anti-glare polarized lenses.",
+    "price": 1199,
+    "stock": 62,
+    "imageUrl": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-143",
+    "title": "Minimalist Analog Wristwatch",
+    "brand": "ChronoLab",
+    "category": "Accessories",
+    "description": "40mm stainless steel dial with Japanese quartz movement and leather strap.",
+    "price": 2499,
+    "stock": 34,
+    "imageUrl": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-144",
+    "title": "Everyday Laptop Backpack (25L)",
+    "brand": "CarryCore",
+    "category": "Accessories",
+    "description": "Ergonomic commuter backpack with padded 16-inch laptop compartment and USB passthrough.",
+    "price": 1899,
+    "stock": 40,
+    "imageUrl": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-145",
+    "title": "Reversible Leather Belt",
+    "brand": "UrbanThread",
+    "category": "Accessories",
+    "description": "Twist-buckle formal belt offering matte black on one side and dark brown on the other.",
+    "price": 799,
+    "stock": 75,
+    "imageUrl": "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-146",
+    "title": "Insulated Steel Water Bottle (1L)",
+    "brand": "HydroPeak",
+    "category": "Accessories",
+    "description": "Double-wall vacuum flask keeping drinks cold for 24 hours or hot for 12 hours.",
+    "price": 849,
+    "stock": 110,
+    "imageUrl": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-147",
+    "title": "Tech Cable Organizer Pouch",
+    "brand": "CarryCore",
+    "category": "Accessories",
+    "description": "Compact zippered travel pouch with elastic loops for chargers, drives, and cables.",
+    "price": 699,
+    "stock": 68,
+    "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-148",
+    "title": "Aluminum Foldable Laptop Stand",
+    "brand": "DeskCraft",
+    "category": "Accessories",
+    "description": "6-angle adjustable ventilated laptop riser for improved desk posture.",
+    "price": 999,
+    "stock": 55,
+    "imageUrl": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-149",
+    "title": "Classic Cotton Baseball Cap",
+    "brand": "StreetForm",
+    "category": "Accessories",
+    "description": "Structured 6-panel cap with curved brim and adjustable metal strap.",
+    "price": 499,
+    "stock": 90,
+    "imageUrl": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-150",
+    "title": "Dual-Fan Cooling Pad (15.6 Inch)",
+    "brand": "DeskCraft",
+    "category": "Accessories",
+    "description": "High-airflow metal mesh cooling pad with quiet fans and adjustable height.",
+    "price": 1399,
+    "stock": 32,
+    "imageUrl": "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-151",
+    "title": "Extended Felt Desk Mat (90x40cm)",
+    "brand": "DeskCraft",
+    "category": "Accessories",
+    "description": "Smooth non-slip dark grey desk mat sized for keyboard, mouse, and notebook.",
+    "price": 749,
+    "stock": 60,
+    "imageUrl": "https://images.unsplash.com/photo-1616628188859-7a11abb6fcc9?auto=format&fit=crop&w=900&h=600&q=80"
+  },
+  {
+    "productId": "prod-152",
+    "title": "Ankle Crew Cotton Socks (Pack of 5)",
+    "brand": "StrideLab",
+    "category": "Accessories",
+    "description": "Breathable cushioned everyday socks with reinforced heel and toe stitching.",
+    "price": 549,
+    "stock": 140,
+    "imageUrl": "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=900&h=600&q=80"
   }
 ]
